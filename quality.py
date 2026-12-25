@@ -61,14 +61,25 @@ for k, v in ((resource.RLIMIT_CPU, 8), (resource.RLIMIT_AS, 2**30)):
     except (ValueError, OSError): pass   # macOS refuses the memory limit
 j = json.load(sys.stdin); g = {"__name__": "m"}; exec(j["code"], g); print("@@" + json.dumps([g[j["name"]](*a) for a in j["args"]]))
 '''
+def no_network():
+    """The command prefix that blocks the network, if this system permits it."""
+    if sys.platform == "linux":
+        try:
+            if subprocess.run(["unshare", "-rn", "true"], capture_output=True).returncode == 0: return ["unshare", "-rn"]
+        except OSError: pass
+    print("Note: the network is not blocked for the code of the model on this system.", file=sys.stderr)
+    return []
+PREFIX = None
+
 def code_ok(text, task, r):
+    global PREFIX
+    if PREFIX is None: PREFIX = no_network()
     name, _, ref, gen = task
     blocks = re.findall(r"```(?:python|py)?\n(.*?)```", text, re.S)
     args = [list(gen(r)) for _ in range(60)]
     want = json.loads(json.dumps([ref(*json.loads(json.dumps(a))) for a in args]))
     with tempfile.TemporaryDirectory() as t:
-        pre = ["unshare", "-rn"] if sys.platform == "linux" else []   # no network for the code of the model
-        try: p = subprocess.run(pre + [sys.executable, "-I", "-c", RUNNER], input=json.dumps({"code": max(blocks, key=len) if blocks else text, "name": name, "args": args}), capture_output=True, text=True, timeout=20, cwd=t, env={"PATH": "/usr/bin:/bin"})
+        try: p = subprocess.run(PREFIX + [sys.executable, "-I", "-c", RUNNER], input=json.dumps({"code": max(blocks, key=len) if blocks else text, "name": name, "args": args}), capture_output=True, text=True, timeout=20, cwd=t, env={"PATH": "/usr/bin:/bin"})
         except subprocess.TimeoutExpired: return False
     got = [x for x in p.stdout.splitlines() if x.startswith("@@")]
     return bool(got) and json.loads(got[-1][2:]) == want

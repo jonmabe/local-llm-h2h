@@ -22,7 +22,8 @@ REQUIRED = ["name", "hardware", "model", "quantization", "engine", "command", "n
 def load(d):
     get = lambda f: json.loads((d / f).read_text()) if (d / f).exists() else {}
     s = get("setup.json")
-    s.update(slug=d.name, h2h=get("h2h.json").get("results", {}), quality=get("quality.json").get("ok", {}), conc=get("concurrency.json"))
+    s.update(slug=d.name, h2h=get("h2h.json").get("results", {}), quality=get("quality.json").get("ok", {}), conc=get("concurrency.json") or s.get("reported_streams", {}))
+    s["conc"] = {n: v if isinstance(v, dict) else {"combined": v} for n, v in s["conc"].items()}   # old files hold only the total
     return s
 
 
@@ -58,9 +59,17 @@ def report(setups):
         stat = "median" if k == "fact_check" else "mean"
         rows.append(speed_row(n + (" (median)" if stat == "median" else ""),
                               [((s["h2h"].get(k) or {}).get("tps") or {}).get(stat, s.get("reported_tps", {}).get(k)) for s in setups]))
-    for n in ("1", "4", "8", "16"):
-        rows.append(speed_row(f"Total speed, {n} at once", [s["conc"].get(n) for s in setups]))
     out.append(table(["Workload"] + names, rows))
+    out.append("## Parallel streams\n\nEach cell: combined speed · speed of one stream · slowest first token.\n")
+    par = [x for x in setups if x["conc"]]
+    def stream(v, best):
+        if not v: return "–"
+        return " · ".join([fmt(v["combined"], v["combined"] == best)] + ([fmt(v["per_stream"]), f"{v['first_token']:,} ms"] if "per_stream" in v else []))
+    rows = []
+    for n in ("1", "2", "4", "8", "16"):
+        best = max((x["conc"][n]["combined"] for x in par if n in x["conc"]), default=None)
+        rows.append([n] + [stream(x["conc"].get(n), best) for x in par])
+    out.append(table(["Streams"] + [x["name"] for x in par], rows))
     out.append("## Accuracy across all setups\n")
     cell = lambda s, k: f"{s['h2h'][k]['pass']}/{s['h2h'][k]['total']}" if k in s["h2h"] else s.get("reported_scores", {}).get(k, "–")
     rows = [[n] + [cell(s, k) for s in setups] for k, n in TESTS]
