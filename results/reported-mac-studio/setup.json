@@ -3,7 +3,7 @@
  "hardware": "Mac Studio, chip not reported",
  "model": "Qwen 4",
  "quantization": "not reported",
- "engine": "not reported",
+ "engine": "Splash, version not reported",
  "command": "not reported",
  "notes": "Reported by a friend, with their own prompts.",
  "reported": true,
@@ -11,5 +11,22 @@
   "prose_lighthouse": 189.4,
   "code_lru": 412.1,
   "code_sqlite": 489.4
+ },
+ "reported_streams": {
+  "2": {
+   "combined": 279.8,
+   "per_stream": 144.2,
+   "first_token": 50
+  },
+  "4": {
+   "combined": 503.0,
+   "per_stream": 129.6,
+   "first_token": 60
+  },
+  "8": {
+   "combined": 728.4,
+   "per_stream": 95.4,
+   "first_token": 80
+  }
  }
 }

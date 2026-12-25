@@ -24,7 +24,7 @@ Setup: UD-Q4_K_M GGUF, Splash 1.9.2, M4 Max 40-core GPU, 64 GB, macOS 27. Anothe
 | Everyday writing · 600-word essays | 5 | **425.3 tok/s** | 459.3 tok/s |
 | Fact-check | 18 | **1,276.1 tok/s** | 1,396.1 tok/s |
 
-Setup: NVFP4, Basalt 0.11.0, 1× RTX 5090 32 GB, Ryzen 7 9800X3D, WSL2 Ubuntu 24.04. The concurrency test used its own server start with a higher --max-running value.
+Setup: NVFP4, Basalt 0.11.0, 1× RTX 5090 32 GB, Ryzen 7 9800X3D, WSL2 Ubuntu 24.04. The parallel stream test used --max-running 16 and --max-context 32768.
 
 ## Qwen3.6-35B-A3B on 1× RTX 5090, vLLM Qwen 3.6
 
@@ -71,10 +71,18 @@ Setup: FP8 weights, NVFP4 KV cache, vLLM 0.36.0, 2× RTX 5090 32 GB, Ryzen 7 980
 | Code · Python SQLite repository | 201.2 tok/s | – | 489.4 tok/s | **1,100.9 tok/s** | 248.4 tok/s | – | 1,028.4 tok/s | 218.4 tok/s |
 | Everyday writing · 600-word essays | 74.4 tok/s | 200 tok/s | – | **425.3 tok/s** | 226.3 tok/s | – | 413.0 tok/s | 118.1 tok/s |
 | Fact-check (median) | 233.4 tok/s | 314 tok/s | – | **1,257.3 tok/s** | 249.9 tok/s | – | 1,194.3 tok/s | 245.2 tok/s |
-| Total speed, 1 at once | – | – | – | **410.8 tok/s** | 226.2 tok/s | 386.7 tok/s | – | 118.1 tok/s |
-| Total speed, 4 at once | – | – | – | **1,049.6 tok/s** | 642.7 tok/s | 995.8 tok/s | – | 369.0 tok/s |
-| Total speed, 8 at once | – | – | – | 1,537.6 tok/s | 733.4 tok/s | **1,616.4 tok/s** | – | 656.0 tok/s |
-| Total speed, 16 at once | – | – | – | 2,195.8 tok/s | 1,968.5 tok/s | **2,342.4 tok/s** | – | 1,007.2 tok/s |
+
+## Parallel streams
+
+Each cell: combined speed · speed of one stream · slowest first token.
+
+| Streams | Mac Studio (reported) | 1× RTX 5090, Basalt | 1× RTX 5090, vLLM Qwen 3.6 | 2× RTX 5090, Basalt pool | 2× RTX 5090, vLLM FP8 |
+|---|---:|---:|---:|---:|---:|
+| 1 | – | **423.6 tok/s** · 437.0 tok/s · 68 ms | 226.2 tok/s | 386.7 tok/s | 118.1 tok/s |
+| 2 | 279.8 tok/s · 144.2 tok/s · 50 ms | **676.2 tok/s** · 354.4 tok/s · 107 ms | – | – | – |
+| 4 | 503.0 tok/s · 129.6 tok/s · 60 ms | **1,070.6 tok/s** · 280.2 tok/s · 98 ms | 642.7 tok/s | 995.8 tok/s | 369.0 tok/s |
+| 8 | 728.4 tok/s · 95.4 tok/s · 80 ms | 1,496.9 tok/s · 201.8 tok/s · 146 ms | 733.4 tok/s | **1,616.4 tok/s** | 656.0 tok/s |
+| 16 | – | 2,167.0 tok/s · 144.6 tok/s · 195 ms | 1,968.5 tok/s | **2,342.4 tok/s** | 1,007.2 tok/s |
 
 ## Accuracy across all setups
 

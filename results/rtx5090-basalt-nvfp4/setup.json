@@ -5,5 +5,5 @@
  "quantization": "NVFP4",
  "engine": "Basalt 0.11.0",
  "command": "basalt serve --model Qwen4-35B-A3B-NVFP4.basalt --alias qwen4 --gpu 0 --kv int8 --max-context 131072 --max-running 4 --ple-io ram --resident-budget-gib 1",
- "notes": "The concurrency test used its own server start with a higher --max-running value."
+ "notes": "The parallel stream test used --max-running 16 and --max-context 32768."
 }
