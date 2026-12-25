@@ -1,0 +1,9 @@
+{
+ "name": "Mac Studio M4 Max, Splash (busy)",
+ "hardware": "M4 Max 40-core GPU, 64 GB, macOS 27",
+ "model": "Qwen4-35B-A3B",
+ "quantization": "UD-Q4_K_M GGUF",
+ "engine": "Splash 1.9.2",
+ "command": "splash serve --model local/qwen4 --model-dir Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf --draft-model dflash2 --language-only --max-context 128K --max-concurrent-requests 4 --idle-release off",
+ "notes": "Another job used about half of the GPU, so an idle Mac should be faster."
+}

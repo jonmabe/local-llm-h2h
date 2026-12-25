@@ -1,0 +1,294 @@
+{
+ "eval_version": 1,
+ "label": "1\u00d7 RTX 5090, vLLM Qwen 3.6",
+ "model": "qwen36",
+ "platform": "Linux",
+ "seed": 20261225,
+ "date": "2026-12-25 15:16",
+ "free_ram_gb_at_start": 34.1,
+ "lowest_free_ram_gb": 20.1,
+ "peak_vram_mb": 31757,
+ "results": {
+  "writing_speed": {
+   "tps": {
+    "low": 223.9,
+    "median": 226.7,
+    "high": 228.5,
+    "mean": 226.3,
+    "n": 5
+   },
+   "wall_median": 3.66,
+   "end_to_end_best": 226.6,
+   "tokens_median": 817,
+   "ttft_median": 0.033
+  },
+  "code_speed": {
+   "tps": {
+    "low": 227.7,
+    "median": 228.5,
+    "high": 229.3,
+    "mean": 228.4,
+    "n": 5
+   },
+   "wall_median": 3.96,
+   "end_to_end_best": 227.6,
+   "tokens_median": 900,
+   "ttft_median": 0.032
+  },
+  "brief": {
+   "tps": {
+    "low": 222.5,
+    "median": 228.4,
+    "high": 229.1,
+    "mean": 227.2,
+    "n": 5
+   },
+   "wall_median": 5.54,
+   "end_to_end_best": 226.2,
+   "tokens_median": 1236,
+   "ttft_median": 0.076
+  },
+  "prose_lighthouse": {
+   "tps": {
+    "low": 226.1,
+    "median": 228.8,
+    "high": 228.9,
+    "mean": 227.9,
+    "n": 3
+   },
+   "wall_median": 4.81,
+   "end_to_end_best": 227.7,
+   "tokens_median": 1094,
+   "ttft_median": 0.025
+  },
+  "code_lru": {
+   "tps": {
+    "low": 247.6,
+    "median": 248.2,
+    "high": 248.3,
+    "mean": 248.0,
+    "n": 3
+   },
+   "wall_median": 6.06,
+   "end_to_end_best": 247.4,
+   "tokens_median": 1500,
+   "ttft_median": 0.025
+  },
+  "code_sqlite": {
+   "tps": {
+    "low": 247.8,
+    "median": 248.5,
+    "high": 248.9,
+    "mean": 248.4,
+    "n": 5
+   },
+   "wall_median": 4.65,
+   "end_to_end_best": 246.9,
+   "tokens_median": 1146,
+   "ttft_median": 0.049
+  },
+  "fact_check": {
+   "pass": 18,
+   "total": 18,
+   "seconds": 13.0,
+   "tokens": 2778,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.09418675245251507,
+   "prompt_tokens_median": 222.0,
+   "tps": {
+    "low": 248.5,
+    "median": 249.9,
+    "high": 251.5,
+    "mean": 250.0,
+    "n": 18
+   }
+  },
+  "vendor_log_no_thinking": {
+   "pass": 38,
+   "total": 50,
+   "seconds": 12.5,
+   "tokens": 1732,
+   "fails": [
+    {
+     "i": 0,
+     "question": "0 | disputed\n2026-11-30 | Brightline Foods | INV-73190 | $618.00 | pending\n2026-11-30 | Eastgate Metals | INV-43775 | $327.00 | disputed\n\nHow many entries does Eastgate Metals have?\nGive only the answer on the last line.",
+     "answer": "5",
+     "finish": "stop"
+    },
+    {
+     "i": 2,
+     "question": "| pending\n2026-11-29 | Alder Supply | INV-96862 | $262.00 | paid\n2026-11-30 | Fennel & Co | INV-67636 | $708.00 | paid\n\nHow many entries in the whole log have the status 'disputed'?\nGive only the answer on the last line.",
+     "answer": "7",
+     "finish": "stop"
+    },
+    {
+     "i": 3,
+     "question": " $353.00 | disputed\n2026-11-30 | Fennel & Co | INV-96058 | $438.00 | disputed\n2026-11-30 | Eastgate Metals | INV-82597 | $517.00 | paid\n\nWhich invoice number has the largest amount?\nGive only the answer on the last line.",
+     "answer": "INV-61426",
+     "finish": "stop"
+    },
+    {
+     "i": 7,
+     "question": "-11-30 | Eastgate Metals | INV-31927 | $314.00 | pending\n2026-11-30 | Eastgate Metals | INV-51295 | $398.00 | disputed\n\nHow many entries in the whole log have the status 'disputed'?\nGive only the answer on the last line.",
+     "answer": "9",
+     "finish": "stop"
+    },
+    {
+     "i": 16,
+     "question": "26-11-29 | Granite Tools | INV-94885 | $146.00 | paid\n2026-11-30 | Brightline Foods | INV-98414 | $521.00 | disputed\n\nWhat is the total dollar amount of all entries for Fennel & Co?\nGive only the answer on the last line.",
+     "answer": "3231",
+     "finish": "stop"
+    },
+    {
+     "i": 22,
+     "question": "ed\n2026-11-29 | Dunmore Paper | INV-75935 | $137.00 | disputed\n2026-11-29 | Cobalt Freight | INV-38991 | $387.00 | paid\n\nHow many entries in the whole log have the status 'pending'?\nGive only the answer on the last line.",
+     "answer": "13",
+     "finish": "stop"
+    },
+    {
+     "i": 33,
+     "question": "| $788.00 | paid\n2026-11-29 | Cobalt Freight | INV-69666 | $885.00 | disputed\n2026-11-29 | Fennel & Co | INV-50854 | $404.00 | disputed\n\nWhich invoice number has the largest amount?\nGive only the answer on the last line.",
+     "answer": "INV-30994",
+     "finish": "stop"
+    },
+    {
+     "i": 36,
+     "question": "11-30 | Brightline Foods | INV-12193 | $241.00 | pending\n2026-11-30 | Alder Supply | INV-20026 | $543.00 | disputed\n\nWhat is the total dollar amount of all entries for Alder Supply?\nGive only the answer on the last line.",
+     "answer": "2476",
+     "finish": "stop"
+    },
+    {
+     "i": 37,
+     "question": "2026-11-30 | Granite Tools | INV-39123 | $297.00 | pending\n2026-11-30 | Dunmore Paper | INV-14960 | $330.00 | disputed\n\nHow many entries in the whole log have the status 'disputed'?\nGive only the answer on the last line.",
+     "answer": "9",
+     "finish": "stop"
+    },
+    {
+     "i": 38,
+     "question": "67.00 | disputed\n2026-11-28 | Cobalt Freight | INV-93343 | $641.00 | pending\n2026-11-30 | Brightline Foods | INV-97247 | $530.00 | paid\n\nWhich invoice number has the largest amount?\nGive only the answer on the last line.",
+     "answer": "INV-14914",
+     "finish": "stop"
+    },
+    {
+     "i": 41,
+     "question": "26-11-29 | Alder Supply | INV-77115 | $156.00 | disputed\n2026-11-30 | Dunmore Paper | INV-89222 | $490.00 | pending\n\nWhat is the total dollar amount of all entries for Harbor Linen?\nGive only the answer on the last line.",
+     "answer": "3242",
+     "finish": "stop"
+    },
+    {
+     "i": 42,
+     "question": "| disputed\n2026-11-30 | Alder Supply | INV-21129 | $958.00 | paid\n2026-11-30 | Fennel & Co | INV-12877 | $759.00 | paid\n\nHow many entries in the whole log have the status 'pending'?\nGive only the answer on the last line.",
+     "answer": "9",
+     "finish": "stop"
+    }
+   ],
+   "errors": 0,
+   "ttft_median": 0.10907802346628159,
+   "prompt_tokens_median": 965.0,
+   "tps": {
+    "low": 247.6,
+    "median": 248.5,
+    "high": 250.2,
+    "mean": 248.7,
+    "n": 5
+   }
+  },
+  "email_sorting": {
+   "pass": 160,
+   "total": 160,
+   "seconds": 5.3,
+   "tokens": 320,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.024353008018806577,
+   "prompt_tokens_median": 59.0,
+   "tps": null
+  },
+  "long_document": {
+   "pass": 36,
+   "total": 36,
+   "seconds": 8.8,
+   "tokens": 180,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.10435458447318524,
+   "prompt_tokens_median": 18613.0,
+   "tps": null
+  },
+  "exact_instructions": {
+   "pass": 8,
+   "total": 10,
+   "seconds": 1.7,
+   "tokens": 342,
+   "fails": [
+    {
+     "i": 0,
+     "question": "Write exactly five words about the sea. No punctuation.",
+     "answer": "The sea is vast and blue",
+     "finish": "stop"
+    },
+    {
+     "i": 8,
+     "question": "Write a title of exactly six words for a story about a lighthouse. Wrap it in double square brackets, like [[title]]. Write nothing else.",
+     "answer": "[[The Lighthouse Keeper's Final Watch]]",
+     "finish": "stop"
+    }
+   ],
+   "errors": 0,
+   "ttft_median": 0.025803491473197937,
+   "prompt_tokens_median": 32.5,
+   "tps": {
+    "low": 248.5,
+    "median": 252.5,
+    "high": 258.3,
+    "mean": 252.9,
+    "n": 4
+   }
+  },
+  "math_thinking": {
+   "pass": 11,
+   "total": 12,
+   "seconds": 171.6,
+   "tokens": 38653,
+   "fails": [
+    {
+     "i": 8,
+     "question": "What is the sum of the digits of 2^50?\nGive only the number on the last line.",
+     "answer": "",
+     "finish": "length"
+    }
+   ],
+   "errors": 0,
+   "ttft_median": 0.033906161901541054,
+   "prompt_tokens_median": 37.5,
+   "tps": {
+    "low": 223.3,
+    "median": 227.3,
+    "high": 228.0,
+    "mean": 226.8,
+    "n": 12
+   }
+  },
+  "vendor_log_thinking": {
+   "pass": 30,
+   "total": 30,
+   "seconds": 268.8,
+   "tokens": 60245,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.09311766782775521,
+   "prompt_tokens_median": 961.0,
+   "tps": {
+    "low": 218.9,
+    "median": 227.3,
+    "high": 229.3,
+    "mean": 227.0,
+    "n": 30
+   }
+  },
+  "four_at_once": {
+   "total_tps": 629.0
+  }
+ }
+}

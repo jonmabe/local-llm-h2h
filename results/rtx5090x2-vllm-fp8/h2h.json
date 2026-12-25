@@ -1,0 +1,208 @@
+{
+ "eval_version": 1,
+ "label": "2\u00d7 RTX 5090, vLLM FP8",
+ "model": "qwen4",
+ "platform": "Linux",
+ "seed": 20261225,
+ "date": "2026-12-25 14:53",
+ "free_ram_gb_at_start": 11.6,
+ "lowest_free_ram_gb": 11.6,
+ "peak_vram_mb": 29880,
+ "results": {
+  "writing_speed": {
+   "tps": {
+    "low": 111.2,
+    "median": 119.5,
+    "high": 123.1,
+    "mean": 118.1,
+    "n": 5
+   },
+   "wall_median": 7.07,
+   "end_to_end_best": 122.2,
+   "tokens_median": 855,
+   "ttft_median": 0.054
+  },
+  "code_speed": {
+   "tps": {
+    "low": 196.0,
+    "median": 207.3,
+    "high": 214.5,
+    "mean": 206.1,
+    "n": 5
+   },
+   "wall_median": 4.38,
+   "end_to_end_best": 212.0,
+   "tokens_median": 900,
+   "ttft_median": 0.051
+  },
+  "brief": {
+   "tps": {
+    "low": 152.6,
+    "median": 155.4,
+    "high": 159.1,
+    "mean": 156.3,
+    "n": 5
+   },
+   "wall_median": 7.62,
+   "end_to_end_best": 156.6,
+   "tokens_median": 1165,
+   "ttft_median": 0.122
+  },
+  "prose_lighthouse": {
+   "tps": {
+    "low": 113.2,
+    "median": 113.3,
+    "high": 118.3,
+    "mean": 115.0,
+    "n": 3
+   },
+   "wall_median": 8.87,
+   "end_to_end_best": 117.8,
+   "tokens_median": 1001,
+   "ttft_median": 0.052
+  },
+  "code_lru": {
+   "tps": {
+    "low": 218.6,
+    "median": 222.9,
+    "high": 224.3,
+    "mean": 221.9,
+    "n": 3
+   },
+   "wall_median": 6.77,
+   "end_to_end_best": 222.7,
+   "tokens_median": 1500,
+   "ttft_median": 0.051
+  },
+  "code_sqlite": {
+   "tps": {
+    "low": 213.2,
+    "median": 220.6,
+    "high": 221.8,
+    "mean": 218.4,
+    "n": 5
+   },
+   "wall_median": 5.28,
+   "end_to_end_best": 220.0,
+   "tokens_median": 1153,
+   "ttft_median": 0.054
+  },
+  "fact_check": {
+   "pass": 18,
+   "total": 18,
+   "seconds": 15.9,
+   "tokens": 3289,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.11391664308030158,
+   "prompt_tokens_median": 233.0,
+   "tps": {
+    "low": 227.8,
+    "median": 245.2,
+    "high": 261.1,
+    "mean": 244.3,
+    "n": 18
+   }
+  },
+  "vendor_log_no_thinking": {
+   "pass": 50,
+   "total": 50,
+   "seconds": 29.6,
+   "tokens": 5352,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.13600831758230925,
+   "prompt_tokens_median": 976.0,
+   "tps": {
+    "low": 182.4,
+    "median": 231.2,
+    "high": 254.3,
+    "mean": 226.9,
+    "n": 41
+   }
+  },
+  "email_sorting": {
+   "pass": 160,
+   "total": 160,
+   "seconds": 11.8,
+   "tokens": 320,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.056329112499952316,
+   "prompt_tokens_median": 70.0,
+   "tps": null
+  },
+  "long_document": {
+   "pass": 36,
+   "total": 36,
+   "seconds": 10.7,
+   "tokens": 212,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.14497224753722548,
+   "prompt_tokens_median": 18624.0,
+   "tps": null
+  },
+  "exact_instructions": {
+   "pass": 9,
+   "total": 10,
+   "seconds": 3.9,
+   "tokens": 441,
+   "fails": [
+    {
+     "i": 3,
+     "question": "Write one sentence about winter that does not contain the letter 'e'.",
+     "answer": "Cold snow falls on a quiet hill at night.",
+     "finish": "stop"
+    }
+   ],
+   "errors": 0,
+   "ttft_median": 0.05572425597347319,
+   "prompt_tokens_median": 43.5,
+   "tps": {
+    "low": 113.6,
+    "median": 141.1,
+    "high": 276.5,
+    "mean": 168.1,
+    "n": 4
+   }
+  },
+  "math_thinking": {
+   "pass": 12,
+   "total": 12,
+   "seconds": 19.8,
+   "tokens": 4121,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.049013190902769566,
+   "prompt_tokens_median": 49.5,
+   "tps": {
+    "low": 191.0,
+    "median": 216.4,
+    "high": 237.5,
+    "mean": 216.4,
+    "n": 12
+   }
+  },
+  "vendor_log_thinking": {
+   "pass": 30,
+   "total": 30,
+   "seconds": 38.2,
+   "tokens": 7864,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.12939778994768858,
+   "prompt_tokens_median": 973.0,
+   "tps": {
+    "low": 205.6,
+    "median": 228.1,
+    "high": 249.8,
+    "mean": 227.4,
+    "n": 30
+   }
+  },
+  "four_at_once": {
+   "total_tps": 352.5
+  }
+ }
+}

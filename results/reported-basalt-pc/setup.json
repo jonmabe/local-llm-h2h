@@ -1,0 +1,22 @@
+{
+ "name": "Basalt PC (reported)",
+ "hardware": "GPU not reported",
+ "model": "Qwen 4",
+ "quantization": "not reported",
+ "engine": "Basalt, version not reported",
+ "command": "not reported",
+ "notes": "Reported by a friend, with their own prompts.",
+ "reported": true,
+ "reported_tps": {
+  "writing_speed": 200,
+  "fact_check": 314
+ },
+ "reported_scores": {
+  "vendor_log_no_thinking": "44/50",
+  "vendor_log_thinking": "30/30",
+  "email_sorting": "160/160",
+  "long_document": "36/36",
+  "exact_instructions": "9/10",
+  "math_thinking": "12/12"
+ }
+}

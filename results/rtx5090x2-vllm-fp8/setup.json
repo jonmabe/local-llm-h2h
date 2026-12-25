@@ -1,0 +1,9 @@
+{
+ "name": "2× RTX 5090, vLLM FP8",
+ "hardware": "2× RTX 5090 32 GB, Ryzen 7 9800X3D, WSL2 Ubuntu 24.04",
+ "model": "Qwen4-35B-A3B",
+ "quantization": "FP8 weights, NVFP4 KV cache",
+ "engine": "vLLM 0.36.0",
+ "command": "vllm serve Qwen/Qwen4-35B-A3B-FP8 --served-model-name qwen4 --trust-remote-code --tensor-parallel-size 2 --max-model-len 65536 --gpu-memory-utilization 0.85 --max-num-seqs 16 --enable-prefix-caching --disable-flashinfer-autotune --kv-cache-dtype nvfp4 --attention-config.indexer_kv_dtype fp8 --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true}'",
+ "notes": "Published results for similar hardware reach about 250 tok/s for one request, so this setup is probably not fully tuned."
+}

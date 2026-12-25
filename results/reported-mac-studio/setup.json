@@ -1,0 +1,15 @@
+{
+ "name": "Mac Studio (reported)",
+ "hardware": "Mac Studio, chip not reported",
+ "model": "Qwen 4",
+ "quantization": "not reported",
+ "engine": "not reported",
+ "command": "not reported",
+ "notes": "Reported by a friend, with their own prompts.",
+ "reported": true,
+ "reported_tps": {
+  "prose_lighthouse": 189.4,
+  "code_lru": 412.1,
+  "code_sqlite": 489.4
+ }
+}
