@@ -1,0 +1,111 @@
+{
+ "eval_version": 1,
+ "label": "Mac Studio M4 Max, Splash",
+ "model": "local/qwen4",
+ "platform": "macOS",
+ "seed": 20261225,
+ "date": "2026-12-25 15:50",
+ "free_ram_gb_at_start": 9.7,
+ "lowest_free_ram_gb": 8.8,
+ "peak_vram_mb": null,
+ "results": {
+  "writing_speed": {
+   "tps": {
+    "low": 105.6,
+    "median": 109.8,
+    "high": 115.3,
+    "mean": 110.2,
+    "n": 5
+   },
+   "wall_median": 7.26,
+   "end_to_end_best": 114.5,
+   "tokens_median": 804,
+   "ttft_median": 0.059
+  },
+  "code_speed": {
+   "tps": {
+    "low": 200.9,
+    "median": 242.2,
+    "high": 262.8,
+    "mean": 237.9,
+    "n": 5
+   },
+   "wall_median": 3.77,
+   "end_to_end_best": 258.6,
+   "tokens_median": 900,
+   "ttft_median": 0.06
+  },
+  "brief": {
+   "tps": {
+    "low": 152.9,
+    "median": 155.9,
+    "high": 156.7,
+    "mean": 155.1,
+    "n": 5
+   },
+   "wall_median": 8.29,
+   "end_to_end_best": 152.9,
+   "tokens_median": 1261,
+   "ttft_median": 0.208
+  },
+  "prose_lighthouse": {
+   "tps": {
+    "low": 116.0,
+    "median": 116.3,
+    "high": 120.4,
+    "mean": 117.5,
+    "n": 3
+   },
+   "wall_median": 8.12,
+   "end_to_end_best": 119.7,
+   "tokens_median": 949,
+   "ttft_median": 0.043
+  },
+  "code_lru": {
+   "tps": {
+    "low": 278.5,
+    "median": 293.4,
+    "high": 308.5,
+    "mean": 293.5,
+    "n": 3
+   },
+   "wall_median": 5.17,
+   "end_to_end_best": 306.6,
+   "tokens_median": 1500,
+   "ttft_median": 0.056
+  },
+  "code_sqlite": {
+   "tps": {
+    "low": 270.3,
+    "median": 290.9,
+    "high": 301.5,
+    "mean": 286.2,
+    "n": 5
+   },
+   "wall_median": 4.67,
+   "end_to_end_best": 299.1,
+   "tokens_median": 1291,
+   "ttft_median": 0.04
+  },
+  "fact_check": {
+   "pass": 18,
+   "total": 18,
+   "seconds": 13.6,
+   "tokens": 3452,
+   "fails": [],
+   "errors": 0,
+   "ttft_median": 0.16816897905664518,
+   "prompt_tokens_median": 233.0,
+   "tps": {
+    "low": 305.1,
+    "median": 325.2,
+    "high": 341.6,
+    "mean": 325.5,
+    "n": 18
+   }
+  },
+  "four_at_once": {
+   "total_tps": 116.5
+  }
+ }
+}

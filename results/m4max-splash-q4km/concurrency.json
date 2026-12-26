@@ -1,0 +1,22 @@
+{
+ "1": {
+  "combined": 114.1,
+  "per_stream": 114.8,
+  "first_token": 55
+ },
+ "2": {
+  "combined": 181.9,
+  "per_stream": 97.2,
+  "first_token": 177
+ },
+ "4": {
+  "combined": 275.7,
+  "per_stream": 71.5,
+  "first_token": 192
+ },
+ "8": {
+  "combined": 117.7,
+  "per_stream": 117.8,
+  "first_token": 47884
+ }
+}
